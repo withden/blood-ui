@@ -10,9 +10,13 @@ pub fn default_demo(
     blood_ui.demo.preview_card_top(mut v, "textarea_default_card", "Multi-line field", theme, copied, |mut v| {
         v.col("frame", ui.Box { w: .Fill, h: .Hug, max_w: 380.0 }, |mut v| {
             blood_ui.components.textarea.textarea_field(
-                mut v, "bio", "Bio", "Tell us about your project...", value,
-                "Markdown is supported in descriptions.",
-                blood_ui.components.textarea.TextareaProps {},
+                mut v, "bio",
+                .{
+                    label: "Bio"
+                    placeholder: "Tell us about your project..."
+                    helper: "Markdown is supported in descriptions."
+                },
+                value, blood_ui.components.textarea.TextareaProps {},
                 theme, |move s| blood_ui.main.Msg.TextareaValue(move s),
             )
         })

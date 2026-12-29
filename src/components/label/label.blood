@@ -1,6 +1,13 @@
 /// shadcn/ui-style form Label mapped onto `blood_ui.styles` tokens.
 namespace blood_ui.components.label
 
+/// Text shared by labeled inputs and textareas. The editable value stays with the caller.
+pub struct FieldText {
+    pub label: str
+    pub placeholder: str = ""
+    pub helper: str = ""
+}
+
 /// Configuration for `label`.
 @derive(Copy, Eq)
 pub struct LabelProps {

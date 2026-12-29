@@ -24,7 +24,11 @@ pub fn input_page(
             let lines = [
                 "input.input(mut v, \"email\", \"you@example.com\", val, .{}, theme, Msg.Change)",
                 "input.input_with_icon(mut v, \"q\", \"Search...\", q, .Search, .{}, theme, Msg.Change)",
-                "input.input_field(mut v, \"f\", \"Email\", \"you@example.com\", val, \"\", .{}, theme, Msg.Change)",
+                "input.input_field(",
+                "    mut v, \"f\",",
+                "    .{ label: \"Email\", placeholder: \"you@example.com\" },",
+                "    val, .{}, theme, Msg.Change,",
+                ")",
             ]
             code_block(mut v, "usage_code", lines, theme)
         },
@@ -32,6 +36,8 @@ pub fn input_page(
             api_row(mut v, "r1", "InputSize", "Sm (32) | Md (36) | Lg (40)", theme, compact)
             api_row(mut v, "r2", "InputProps", "size, radius, invalid, disabled", theme, compact)
             api_row(mut v, "r3", "input_with_icon", "Input shell with leading Lucide icon", theme, compact)
+            api_row(mut v, "r4", "input_field", "Labeled input with optional helper text", theme, compact)
+            api_row(mut v, "r5", "label.FieldText", "label, optional placeholder and helper", theme, compact)
         },
     )
 }

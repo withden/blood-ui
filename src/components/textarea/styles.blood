@@ -8,6 +8,7 @@ pub const PAD_X: f32 = 12.0
 pub const PAD_Y: f32 = 12.0
 
 /// Resolved colors for a textarea.
+@derive(Copy)
 pub struct TextareaPalette {
     pub bg: ui.Color
     pub fg: ui.Color

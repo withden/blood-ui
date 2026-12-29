@@ -22,7 +22,11 @@ pub fn textarea_page(
         },
         |mut v| {
             let lines = [
-                "textarea.textarea_field(mut v, \"bio\", \"Bio\", \"Write...\", val, \"\", .{}, theme, Msg.Change)",
+                "textarea.textarea_field(",
+                "    mut v, \"bio\",",
+                "    .{ label: \"Bio\", placeholder: \"Write...\", helper: \"Optional\" },",
+                "    val, .{}, theme, Msg.Change,",
+                ")",
             ]
             code_block(mut v, "usage_code", lines, theme)
         },
@@ -30,6 +34,7 @@ pub fn textarea_page(
             api_row(mut v, "r1", "TextareaProps", "height, radius, invalid, disabled", theme, compact)
             api_row(mut v, "r2", "textarea_frame", "Bordered container for v.editor", theme, compact)
             api_row(mut v, "r3", "textarea_field", "Label + textarea + helper", theme, compact)
+            api_row(mut v, "r4", "label.FieldText", "label, optional placeholder and helper", theme, compact)
         },
     )
 }

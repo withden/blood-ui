@@ -10,7 +10,9 @@ pub fn default_demo(
     blood_ui.demo.preview_card_top(mut v, "input_default_card", "Variants", theme, copied, |mut v| {
         v.col("fields", ui.Box { w: .Fill, h: .Hug, gap: 14.0, max_w: 360.0 }, |mut v| {
             blood_ui.components.input.input_field(
-                mut v, "email", "Email", "you@example.com", value, "We will never share your email.",
+                mut v, "email",
+                .{ label: "Email", placeholder: "you@example.com", helper: "We will never share your email." },
+                value,
                 blood_ui.components.input.InputProps {}, theme, |move s| blood_ui.main.Msg.InputValue(move s),
             )
             blood_ui.components.input.input_with_icon(
@@ -18,7 +20,9 @@ pub fn default_demo(
                 blood_ui.components.input.InputProps { size: .Sm }, theme, |move s| blood_ui.main.Msg.InputValue(move s),
             )
             blood_ui.components.input.input_field(
-                mut v, "bad", "Workspace slug", "bad slug!", "bad slug!", "Only lowercase letters and hyphens.",
+                mut v, "bad",
+                .{ label: "Workspace slug", placeholder: "bad slug!", helper: "Only lowercase letters and hyphens." },
+                "bad slug!",
                 blood_ui.components.input.InputProps { invalid: true }, theme, |move s| blood_ui.main.Msg.InputValue(move s),
             )
         })

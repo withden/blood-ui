@@ -1,7 +1,7 @@
 {
   "name": "textarea",
   "title": "Textarea",
-  "description": "Multi-line text field with label and helper text.",
+  "description": "Multi-line text field with an optional label, placeholder and helper text.",
   "dependencies": [
     "label"
   ],

@@ -1,7 +1,7 @@
 {
   "name": "input",
   "title": "Input",
-  "description": "Single-line text field with icon and validation states.",
+  "description": "Single-line text field with an optional icon, label, placeholder and validation message.",
   "dependencies": [
     "label",
     "icon"

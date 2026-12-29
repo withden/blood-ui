@@ -2,7 +2,6 @@
 namespace blood_ui.components.toast
 
 /// Resolved colors for a toast notification.
-@derive(Copy)
 pub struct ToastPalette {
     pub bg: ui.Color
     pub fg: ui.Color

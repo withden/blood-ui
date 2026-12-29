@@ -1,7 +1,7 @@
 {
   "name": "textarea-default",
   "title": "Textarea Default",
-  "description": "Default interactive example for Textarea.",
+  "description": "A bio field with a label, placeholder and helper text.",
   "dependencies": [
     "textarea",
     "button",

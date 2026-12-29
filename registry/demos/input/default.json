@@ -1,7 +1,7 @@
 {
   "name": "input-default",
   "title": "Input Default",
-  "description": "Default interactive example for Input.",
+  "description": "Labeled email and invalid slug fields with helper text, plus a search input with an icon.",
   "dependencies": [
     "input",
     "button",

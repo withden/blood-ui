@@ -79,10 +79,8 @@ pub fn input_with_icon<Msg>(
 pub fn input_field<Msg>(
     mut v: ui.View<Msg>,
     key: str,
-    label_text: str,
-    placeholder: str,
+    text: blood_ui.components.label.FieldText,
     value: str,
-    helper: str,
     props: InputProps,
     theme: blood_ui.styles.theme.Theme,
     send: |move str| -> Msg,
@@ -93,14 +91,13 @@ pub fn input_field<Msg>(
         blood_ui.components.label.label(
             mut v,
             "label",
-            label_text,
+            text.label,
             blood_ui.components.label.LabelProps { variant: label_var, disabled: props.disabled },
             theme,
         )
-        input(mut v, "input", placeholder, value, props, theme, send)
-        if helper != "" {
-            let h_st = v.style(helper_style(p))
-            v.text_box("helper", helper, .Fill, .Hug, h_st)
+        input(mut v, "input", text.placeholder, value, props, theme, send)
+        if text.helper != "" {
+            v.text_box("helper", text.helper, .Fill, .Hug, v.style(helper_style(p)))
         }
     })
 }

@@ -1429,6 +1429,37 @@ test "overlay shadow tokens stay subtle across dialog, sheet, and menus" {
     assert blood_ui.components.sheet.SHADOW_ALPHA_DARK <= 0.14
 }
 
+priv fn labeled_fields_draw(s: blood_ui.main.State, mut v: ui.View<blood_ui.main.Msg>) {
+    let theme = blood_ui.styles.theme.tokens(s.mode)
+    v.col("form", ui.Box { w: .Fill, h: .Hug }, |mut v| {
+        blood_ui.components.input.input_field(
+            mut v, "name", .{ label: "Name", placeholder: "Enter a name", helper: "Required" },
+            s.input_value, .{}, theme, |move value| blood_ui.main.Msg.InputValue(move value),
+        )
+        blood_ui.components.textarea.textarea_field(
+            mut v, "bio", .{ label: "Bio", placeholder: "Tell us more" },
+            s.textarea_value, .{}, theme, |move value| blood_ui.main.Msg.TextareaValue(move value),
+        )
+    })
+}
+
+test "labeled fields keep labels, placeholders, values and optional helpers separate" {
+    let s = blood_ui.main.State { input_value: "Ada", textarea_value: "Programmer" }
+    let w = ui.Scene.open<blood_ui.main.Msg>(32, 420.0, 360.0)
+    let sh = ui.Window.headless(.Light)
+    let _ = w.step_with(s, mut sh, ui.OutlineText {}, labeled_fields_draw)
+    let name = ui.key("form").child("name")
+    let bio = ui.key("form").child("bio")
+    assert w.a11y.speak(name.child("label")).starts_with("Name, ")
+    assert w.a11y.speak(name.child("helper")).starts_with("Required, ")
+    let input = w.a11y.speak(name.child("input"))
+    assert input.starts_with("Enter a name, ") && input.ends_with(", Ada")
+    assert w.a11y.speak(bio.child("label")).starts_with("Bio, ")
+    assert w.a11y.node(bio.child("helper")) is .None
+    let textarea = w.a11y.speak(bio.child("textarea").child("field"))
+    assert textarea.starts_with("Tell us more, ") && textarea.ends_with(", Programmer")
+}
+
 @derive(Copy)
 struct OtpFocusTestApp {
     focused: bool = false

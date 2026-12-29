@@ -1,7 +1,7 @@
 {
   "name": "label",
   "title": "Label",
-  "description": "Form field label with required and hint variants.",
+  "description": "Form labels, required indicators and shared FieldText settings for inputs and textareas.",
   "dependencies": [],
   "files": [
     "src/components/label/label.blood",
