@@ -7,7 +7,7 @@ Copyright (c) 2026 Anomaly
 
 `web/abi.js`, `web/editor.js`, `web/host.js`, `web/render.js`, `web/trap.js`,
 `web/window.js`, and `web/ui.wgsl` are taken from
-https://github.com/anomalyco/blood at tag v0.0.23 (`pkg/ui/web` and
+https://github.com/anomalyco/blood at tag v0.0.26 (`pkg/ui/web/js` and
 `pkg/ui/linux/shaders.wgsl.inc`). BloodUI changes are described in README.md.
 Blood is MIT licensed:
 

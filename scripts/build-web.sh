@@ -87,7 +87,7 @@ if [ -z "$blood" ]; then
     sync_dist
     exit 0
   fi
-  echo "build-web: Blood compiler not found. Install Blood 0.0.23 or set BLOOD=/path/to/blood." >&2
+  echo "build-web: Blood compiler not found. Install Blood 0.0.26 or set BLOOD=/path/to/blood." >&2
   exit 1
 fi
 

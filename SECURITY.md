@@ -6,7 +6,7 @@
 | --- | --- |
 | 0.1.x | Yes |
 
-BloodUI is an early 0.1 component library. It tracks Blood 0.0.23.
+BloodUI is an early 0.1 component library. It tracks Blood 0.0.26.
 
 ## Reporting a vulnerability
 

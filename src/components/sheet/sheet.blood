@@ -27,9 +27,9 @@ pub struct SheetProps {
 /// Samples critically damped slide progress `0.0..=1.0` for `open`.
 pub fn slide_progress<Msg>(mut v: ui.View<Msg>, name: str, open: bool) -> f32 {
     let target: f32 = if open { 1.0 } else { 0.0 }
-    let tok = ui.motion.Token {
-        enter: ui.motion.Spring { duration: SLIDE_OPEN_S, bounce: 0.0 }
-        exit: ui.motion.Spring { duration: SLIDE_CLOSE_S, bounce: 0.0 }
+    let tok = motion.Token {
+        enter: motion.Spring { duration: SLIDE_OPEN_S, bounce: 0.0 }
+        exit: motion.Spring { duration: SLIDE_CLOSE_S, bounce: 0.0 }
     }
     std.f32.clamp(v.spring(name, target, tok), 0.0, 1.0)
 }

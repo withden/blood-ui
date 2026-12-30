@@ -153,9 +153,9 @@ pub fn progress_linear<Msg>(
 ) -> f32 {
     let target = if expanded { 1.0 } else { 0.0 }
     let id = v.scope_id().child(name)
-    let wakeup = ui.motion.Token {
-        enter: ui.motion.Spring { duration: open_duration_s, bounce: 0.0 }
-        exit: ui.motion.Spring { duration: close_duration_s, bounce: 0.0 }
+    let wakeup = motion.Token {
+        enter: motion.Spring { duration: open_duration_s, bounce: 0.0 }
+        exit: motion.Spring { duration: close_duration_s, bounce: 0.0 }
     }
     // Register with View's SpringBook so memoization, probing, rollback, and frame wakeups work.
     let _ = v.spring(name, target, wakeup)
@@ -177,7 +177,7 @@ pub fn progress_linear<Msg>(
                         } else if prev.target() != target {
                             let cur = prev.sample(now_ns)
                             let next = ui.motion.Track.rest(cur.x)
-                            next.start_from(ui.motion.Pose { x: cur.x, v: 0.0 }, target, curve, now_ns, 0.0001)
+                            next.start_from(motion.Pose { x: cur.x, v: 0.0 }, target, curve, now_ns, 0.0001)
                             v.springs.items[i].track = next
                         } else {
                             v.springs.items[i].track = prev

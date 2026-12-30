@@ -4,7 +4,7 @@ Thanks for looking at BloodUI. Issues and pull requests are welcome.
 
 ## Setup
 
-Install Blood 0.0.23 and put `$HOME/.blood/bin` on your `PATH`. The package pins that compiler in `package.blood`. On Linux, the native UI dependency needs Clang and the Wayland, XCB, xkbcommon, FreeType, HarfBuzz, and Fontconfig development packages.
+Install Blood 0.0.26 and put `$HOME/.blood/bin` on your `PATH`. The package pins that compiler in `package.blood`. On Linux, the native UI dependency needs Clang and the Wayland, XCB, xkbcommon, FreeType, HarfBuzz, and Fontconfig development packages.
 
 Read [AGENT_GUIDE.md](AGENT_GUIDE.md) before changing components, docs, or the install registry. It is the map of this repository.
 
