@@ -1,0 +1,20 @@
+/// Calendar weekday tests; expected values come from Python's `datetime`.
+namespace blood_ui.calendar_tests
+
+test "first weekday matches the Gregorian calendar" {
+    assert blood_ui.primitives.calendar.first_weekday(2026i64, 1u64) == 4u64
+    assert blood_ui.primitives.calendar.first_weekday(2026i64, 2u64) == 0u64
+    assert blood_ui.primitives.calendar.first_weekday(2026i64, 3u64) == 0u64
+    assert blood_ui.primitives.calendar.first_weekday(2026i64, 4u64) == 3u64
+    assert blood_ui.primitives.calendar.first_weekday(2026i64, 5u64) == 5u64
+    assert blood_ui.primitives.calendar.first_weekday(2026i64, 6u64) == 1u64
+    assert blood_ui.primitives.calendar.first_weekday(2026i64, 7u64) == 3u64
+    assert blood_ui.primitives.calendar.first_weekday(2026i64, 8u64) == 6u64
+    assert blood_ui.primitives.calendar.first_weekday(2026i64, 9u64) == 2u64
+    assert blood_ui.primitives.calendar.first_weekday(2026i64, 10u64) == 4u64
+    assert blood_ui.primitives.calendar.first_weekday(2026i64, 11u64) == 0u64
+    assert blood_ui.primitives.calendar.first_weekday(2026i64, 12u64) == 2u64
+    assert blood_ui.primitives.calendar.first_weekday(2024i64, 2u64) == 4u64
+    assert blood_ui.primitives.calendar.first_weekday(2024i64, 3u64) == 5u64
+    assert blood_ui.primitives.calendar.first_weekday(2100i64, 3u64) == 1u64
+}

@@ -12,6 +12,10 @@ The format follows the spirit of [Keep a Changelog](https://keepachangelog.com/e
 - `input_field` and `textarea_field` now take `label.FieldText` after the key, followed by the editable value. Replace the old positional strings with `.{ label: "Email", placeholder: "you@example.com", helper: "Required" }, value`. Both `placeholder` and `helper` are optional.
 - `TextareaPalette` now derives `Copy`. `ToastPalette` no longer derives `Copy`, so callers should borrow it when reusing it.
 
+### Fixed
+
+- Calendar and date picker now place the first day of each month under its real weekday, with leading empty cells, and reserve enough overlay height for six-week months.
+
 ## [0.1.0] - 2026-12-26
 
 First public snapshot. Requires Blood 0.0.23. Tag `v0.1.0` when the GitHub repository is published.
