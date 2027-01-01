@@ -26,6 +26,23 @@ pub fn days_in_month(year: i64, month: u64) -> u64 {
     }
 }
 
+/// Weekday of the 1st of `month` (1..=12), `0` = Sunday (Sakamoto's method, Gregorian years >= 1).
+@budget(max_heap_allocs: 0)
+pub fn first_weekday(year: i64, month: u64) -> u64 {
+    let shift: i64 = match month {
+        1u64 | 5u64 => 0i64
+        8u64 => 1i64
+        3u64 | 11u64 => 2i64
+        2u64 | 6u64 => 3i64
+        9u64 | 12u64 => 4i64
+        4u64 | 7u64 => 5i64
+        10u64 => 6i64
+        _ => 0i64
+    }
+    let y = if month < 3u64 { year - 1i64 } else { year }
+    ((y + y / 4i64 - y / 100i64 + y / 400i64 + shift + 1i64) % 7i64).to_u64()
+}
+
 /// Short month name for `month` (1..=12).
 pub fn month_name(month: u64) -> str from {} {
     match month {

@@ -4,4 +4,4 @@ namespace blood_ui.components.date_picker
 pub const TRIGGER_W: f32 = 220.0
 pub const TRIGGER_H: f32 = 36.0
 pub const EST_CAL_W: f32 = 276.0
-pub const EST_CAL_H: f32 = 292.0
+pub const EST_CAL_H: f32 = 328.0

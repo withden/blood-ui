@@ -49,11 +49,17 @@ pub fn calendar<Msg>(
             }
         })
         v.col("weeks", ui.Box { w: .Fixed { pt: grid_w }, h: .Hug, gap: GRID_GAP }, |mut v| {
+            let lead = blood_ui.primitives.calendar.first_weekday(state.year, state.month)
             let day = 1u64
             let row_ix = 0u64
             while day <= total_days {
                 v.row("r_${row_ix}", ui.Box { w: .Fill, h: .Hug, gap: GRID_GAP }, |mut v| {
                     let col_ix = 0u64
+                    if row_ix == 0u64 && lead > 0u64 {
+                        let blank_w = CELL_SIZE * lead.to_f32() + GRID_GAP * (lead - 1u64).to_f32()
+                        v.spacer("lead", .Fixed { pt: blank_w }, .Fixed { pt: CELL_SIZE })
+                        col_ix = lead
+                    }
                     while col_ix < 7u64 && day <= total_days {
                         let d = day
                         let is_sel = d == state.selected_day
